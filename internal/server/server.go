@@ -19,7 +19,7 @@ type HTTPServer struct {
 	logger *slog.Logger
 }
 
-func New(cfg serverCfg) *HTTPServer {
+func New(cfg serverCfg) Server {
 	return &HTTPServer{
 		server: &http.Server{
 			Addr:         cfg.Addr,
@@ -40,7 +40,7 @@ func (s *HTTPServer) Start() error {
 
 	err = s.server.Serve(lis)
 	if errors.Is(err, http.ErrServerClosed) {
-		return nil
+		return err
 	}
 	return nil
 }
